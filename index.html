@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampAssist Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    color: #1a1a1a; background: #ffffff;
+  }
+  h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 .75rem; }
+  .updated { color: #6b7280; font-size: .9rem; margin-bottom: 1.75rem; }
+  .lede { font-size: 1.05rem; }
+  .lede strong { color: #047857; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid #e5e7eb; }
+  th { background: #f3f4f6; font-weight: 600; }
+  code { background: #f3f4f6; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  a { color: #047857; }
+  .overflow { overflow-x: auto; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e7eb; background: #0b0f14; }
+    .updated { color: #9ca3af; }
+    .lede strong { color: #4ade80; }
+    th { background: #161c24; }
+    th, td { border-bottom-color: #263040; }
+    code { background: #161c24; }
+    a { color: #4ade80; }
+  }
+</style>
+</head>
+<body>
+  <h1>CampAssist Privacy Policy</h1>
+  <p class="updated">Last updated: 2026-07-26</p>
+
+  <p class="lede">CampAssist watches campgrounds for you — on recreation.gov and at Washington State Parks — and sends a push notification with a booking link the moment a matching site opens. This policy explains exactly what the app stores and why. <strong>CampAssist collects no personal information</strong> — no name, email, contacts, location, advertising ID, or analytics.</p>
+
+  <h2>What we store</h2>
+  <div class="overflow">
+  <table>
+    <thead><tr><th>Data</th><th>Where</th><th>Why</th><th>Retention</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>APNs device token</strong></td>
+        <td>Backend (Supabase)</td>
+        <td>The only way to deliver a push alert to your device</td>
+        <td>Removed automatically when Apple reports the token is no longer valid (app deleted), or when you delete your watches</td>
+      </tr>
+      <tr>
+        <td><strong>Watch configurations</strong> (campground ID and the booking platform's own identifiers for it, date range, optional site IDs, and whether the watch includes sites reserved for campers with disabilities)</td>
+        <td>On device (SwiftData) and backend (Supabase)</td>
+        <td>So the centralized monitor knows what to watch and can alert you. The accessibility opt-in is off by default and is a property of the watch, not a profile: it exists only so the monitor knows whether those sites may trigger an alert</td>
+        <td>Deleted when you delete the watch</td>
+      </tr>
+      <tr>
+        <td><strong>Anonymous account ID</strong></td>
+        <td>Backend (Supabase Anonymous Sign-In)</td>
+        <td>Groups your watches without any login or personal identifier</td>
+        <td>Deleted when the anonymous session is cleared</td>
+      </tr>
+      <tr>
+        <td><strong>Onboarding flag</strong></td>
+        <td>On device (<code>UserDefaults</code>)</td>
+        <td>Remembers that onboarding is done. Campground name-search uses a built-in shared key that ships with the app — you no longer supply a search key</td>
+        <td>Stays on device only; cleared on app deletion</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The backend keys everything on an <strong>anonymous</strong> Supabase identity — there is no account, login, or personal identifier tying watches to a real person.</p>
+
+  <h2>What we do NOT do</h2>
+  <ul>
+    <li><strong>No tracking.</strong> The app declares <code>NSPrivacyTracking = false</code>; there are no tracking domains and no third-party analytics or advertising SDKs.</li>
+    <li><strong>No third-party data sharing.</strong> Data is exchanged only with the booking platforms that publish the campgrounds you watch — recreation.gov and <code>washington.goingtocamp.com</code> (to read public availability) — and our own Supabase backend (to run the watch and send the push).</li>
+    <li><strong>No PII.</strong> We never ask for or store your name, email, phone, or location.</li>
+  </ul>
+
+  <h2>Notifications</h2>
+  <p>Alerts are delivered through Apple Push Notification service (APNs). You can disable notifications at any time in iOS Settings; the app remains usable, and no alerts will be delivered while they are off.</p>
+
+  <h2>Data deletion</h2>
+  <p>Deleting a watch removes its configuration from the device and backend. Deleting the app removes all on-device data; the backend drops your APNs token on the next delivery attempt (Apple reports it as invalid) and prunes watches tied to the cleared anonymous identity.</p>
+
+  <h2>Required-reason API use</h2>
+  <p>CampAssist accesses <code>UserDefaults</code> (Apple required-reason API category <code>NSPrivacyAccessedAPICategoryUserDefaults</code>, reason <code>CA92.1</code>) solely to read and write data stored by the app itself — the onboarding flag and, if present, a locally stored RIDB search-key override. See <code>CampAssist/Resources/PrivacyInfo.xcprivacy</code> for the machine-readable manifest.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy or your data can be sent to the app maintainer via the project repository.</p>
+</body>
+</html>
