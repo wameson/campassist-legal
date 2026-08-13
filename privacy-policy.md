@@ -1,10 +1,10 @@
-# CampAssist Privacy Policy
+# Camp Assist Privacy Policy
 
 _Last updated: 2026-07-30_
 
-CampAssist watches campgrounds for you and sends a push notification the moment a
+Camp Assist watches campgrounds for you and sends a push notification the moment a
 matching site opens. This policy explains what the app collects and why.
-**CampAssist collects no personal information** — no name, email, phone, contacts,
+**Camp Assist collects no personal information** — no name, email, phone, contacts,
 location, advertising identifier, or analytics.
 
 ## What we collect and why
@@ -41,5 +41,4 @@ token and watches are dropped automatically.
 
 ## Contact
 
-Questions about this policy or your data can be sent to the app maintainer via the
-project repository.
+Questions about this policy or your data can be sent to camp.assist.app@gmail.com.
