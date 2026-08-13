@@ -3,32 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camp Assist</title>
+<title>Camp Assist — Campsite cancellation alerts</title>
+<meta name="description" content="Camp Assist watches sold-out campgrounds and sends a push the moment a site opens — with a direct booking link. Plus packing checklists and saved favorites. No account, no ads.">
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  body {
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 640px; margin: 0 auto; padding: 3.5rem 1.25rem 4rem;
-    color: #1a1a1a; background: #ffffff;
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --fg: #14181d; --muted: #5b6470; --line: #e5e7eb;
+    --card: #f7f8f9; --accent: #047857; --accent-soft: #ecfdf5;
   }
-  h1 { font-size: 2rem; margin: 0 0 .5rem; }
-  p { font-size: 1.05rem; }
-  ul { list-style: none; padding: 0; margin: 1.75rem 0 0; }
-  li { margin: .6rem 0; }
-  a { color: #047857; }
   @media (prefers-color-scheme: dark) {
-    body { color: #e5e7eb; background: #0b0f14; }
-    a { color: #4ade80; }
+    :root {
+      --bg: #0b0f14; --fg: #e5e7eb; --muted: #9aa4b2; --line: #202832;
+      --card: #121820; --accent: #4ade80; --accent-soft: #0f1a14;
+    }
   }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--accent); }
+
+  header { padding: 4.5rem 0 2.5rem; text-align: center; }
+  .name { font-size: 1.05rem; font-weight: 600; letter-spacing: .02em; color: var(--accent); margin: 0 0 1rem; }
+  h1 { font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0 0 1rem; }
+  .lede { font-size: 1.2rem; color: var(--fg); margin: 0 auto 1rem; max-width: 40rem; }
+  .sub { font-size: 1.05rem; color: var(--muted); margin: 0 auto; max-width: 40rem; }
+  .soon {
+    display: inline-block; margin-top: 1.75rem; padding: .45rem .9rem;
+    background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+    font-size: .9rem; font-weight: 600;
+  }
+
+  section.features { padding: 1rem 0 2rem; }
+  .feature { padding: 1.75rem 0; border-top: 1px solid var(--line); }
+  .feature h2 { font-size: 1.3rem; margin: 0 0 .35rem; }
+  .feature p.kicker { color: var(--muted); margin: 0 0 .9rem; }
+  ul { margin: 0; padding-left: 1.2rem; }
+  li { margin: .45rem 0; }
+  li strong { font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 2rem;
+    padding: 2rem 0 3.5rem; text-align: center; color: var(--muted); font-size: .95rem;
+  }
+  footer a { margin: 0 .5rem; }
 </style>
 </head>
 <body>
-  <h1>Camp Assist</h1>
-  <p>Camp Assist watches campgrounds for cancellations and sends a push notification the moment a matching site opens.</p>
-  <ul>
-    <li><a href="privacy/">Privacy Policy</a></li>
-    <li><a href="support/">Support</a></li>
-  </ul>
+  <div class="wrap">
+
+    <header>
+      <p class="name">Camp Assist</p>
+      <h1>Get the campsite. Even when it's sold out.</h1>
+      <p class="lede">That campground you wanted is &ldquo;sold out&rdquo; &mdash; but people cancel constantly. Camp Assist watches for those openings so you don&rsquo;t have to sit refreshing a booking page.</p>
+      <p class="sub">Tell Camp Assist which campground you want and when. It keeps watch around the clock, and the moment a matching site opens up, you get a push notification with a direct link to book it &mdash; while it&rsquo;s still available.</p>
+      <span class="soon">Coming soon to the App Store</span>
+    </header>
+
+    <section class="features">
+
+      <div class="feature">
+        <h2>Watch any campground</h2>
+        <p class="kicker">Point it at exactly what you want.</p>
+        <ul>
+          <li>Search thousands of campgrounds and state parks, or paste a link to one you already found.</li>
+          <li>Pick specific sites, or watch the whole campground for any opening.</li>
+          <li>Choose exact dates, or set a flexible range and a minimum number of nights.</li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <h2>Be the first to know</h2>
+        <p class="kicker">The alert that lets you act before anyone else.</p>
+        <ul>
+          <li>Fast push alerts when a site frees up &mdash; with a one-tap booking link.</li>
+          <li>Check current availability for any watched campground, right in the app.</li>
+          <li>Time-sensitive notifications, so alerts reach you even through Focus.</li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <h2>Plan the trip, not just the booking</h2>
+        <p class="kicker">Everything you need once the site is yours.</p>
+        <ul>
+          <li>Camping checklists that scale to your party size and trip length, so you pack the right amount of everything.</li>
+          <li>Save your favorite campsites &mdash; ratings, notes, and photos &mdash; so you remember the good ones for next time.</li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <h2>Private by design</h2>
+        <p class="kicker">Nothing to sign up for, nothing tracked.</p>
+        <ul>
+          <li><strong>No account.</strong> No sign-up, no email or password.</li>
+          <li><strong>No ads, no trackers, no analytics.</strong></li>
+          <li><strong>Your data stays with you.</strong> Checklists, favorites, and photos live on your device.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <footer>
+      <a href="privacy/">Privacy Policy</a> &middot;
+      <a href="support/">Support</a>
+    </footer>
+
+  </div>
 </body>
 </html>
