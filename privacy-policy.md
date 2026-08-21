@@ -1,6 +1,6 @@
 # Camp Assist Privacy Policy
 
-_Last updated: 2026-07-30_
+_Last updated: 2026-08-21_
 
 Camp Assist watches campgrounds for you and sends a push notification the moment a
 matching site opens. This policy explains what the app collects and why.
@@ -26,6 +26,23 @@ location, advertising identifier, or analytics.
   watch; it shares nothing about you with them or anyone else.
 - **No personal information.** We never ask for or store your name, email, phone,
   or location.
+
+## In-App Purchases and subscriptions
+
+Camp Assist offers an optional **Premium auto-renewable subscription** that unlocks
+higher feature limits. It is purchased through Apple's App Store using In-App
+Purchase.
+
+- **Apple handles all payment and billing.** Camp Assist does not collect, receive,
+  or store any payment, credit-card, or billing information — that stays with Apple.
+- **Your subscription is tied to your Apple ID.** Camp Assist only sees an anonymous
+  entitlement — whether the subscription is active or not — never your identity.
+- **Auto-renewal and cancellation.** The subscription renews automatically unless
+  cancelled. You manage or cancel it any time through your Apple ID / App Store
+  settings on your device.
+
+Buying Premium does not change what Camp Assist collects — the app still gathers no
+personal information beyond what is described above.
 
 ## Notifications
 
